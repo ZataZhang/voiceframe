@@ -24,19 +24,19 @@
 
 ### 共享素材库
 
-仓库内共用一份素材库，放在 `shared/video-assets/`。项目**不复制**，用软链接指过去：
+Windows 默认素材位置为 `%USERPROFILE%\Videos\voiceframe\shared\video-assets`。按需复制实际文件或使用工具支持的素材路径。macOS 默认位置为 `~/Movies/voiceframe/shared/video-assets/`，可以在项目根目录运行以下命令。
 
 ```bash
 mkdir -p assets
-ln -s ../../../shared/video-assets/broll assets/broll      # 按需链接用到的类目
-ln -s ../../../shared/video-assets/fonts assets/fonts
+ln -s "$HOME"/Movies/voiceframe/shared/video-assets/broll assets/broll      # 按需链接用到的类目
+ln -s "$HOME"/Movies/voiceframe/shared/video-assets/fonts assets/fonts
 ```
 
 理由：同一批broll 素材在多个项目间重复下载过（实测两个项目 44 个文件逐字节相同，白占 282M）。软链接后 `frames.config.json` 里的相对路径不变，脚本无需改动。
 
 代价：交付或迁移单个项目时，链接会断。**导出可交付工程前把链接展开成真实文件**，并在交付记录里写明。
 
-库的台账在 `shared/video-assets/ASSETS.md`，新素材**下载当场**登记，不要等项目结束补。
+库的台账为素材目录内的 `ASSETS.md`，新素材**下载当场**登记，不要等项目结束补。
 
 ## 交接与导出参数
 

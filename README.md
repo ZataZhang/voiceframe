@@ -8,12 +8,23 @@
 </p>
 
 <p align="center">
+  <a href="examples/README.md">视频案例</a> &nbsp; / &nbsp;
   <a href="#开始创作">开始创作</a> &nbsp; / &nbsp;
   <a href="docs/usage.md">使用指南</a> &nbsp; / &nbsp;
   <a href="skills/voiceframe/SKILL.md">Skill 入口</a>
 </p>
 
 <br>
+
+## 先看一段 · 重试之前
+
+代码审查请求刚发出去，程序就崩了。没有收到确认，你敢再点一次吗？
+
+<p align="center">
+  <a href="examples/tech-suspense/demo.mp4"><img src="examples/tech-suspense/poster.jpg" width="720" alt="点击查看《重试之前》样片，光标悬停在重新提交按钮上"></a>
+</p>
+
+[▶ 观看 29.5 秒样片](examples/tech-suspense/demo.mp4) · [分镜与剪辑说明](examples/tech-suspense/README.md) · [口播稿](examples/tech-suspense/SCRIPT.md) · [复用科技悬疑模板](examples/tech-suspense/README.md#换成自己的故事)
 
 ## 好的画面，从一个讲得清楚的故事开始。
 
@@ -62,8 +73,10 @@ $voiceframe
 也可以先创建项目，在文档中整理想法：
 
 ```bash
-python3 skills/voiceframe/scripts/init_project.py ../my-video
+python3 skills/voiceframe/scripts/init_project.py my-video
 ```
+
+只传项目名时，macOS 使用 `~/Movies/voiceframe/projects/`，[Windows](skills/voiceframe/references/windows.md) 使用 `%USERPROFILE%\Videos\voiceframe\projects`。也可以传入 `./my-video`、`../my-video` 或绝对路径。已有目录不会被覆盖。
 
 项目包含 `BRIEF.md`、`frame.md`、`STORYBOARD.md`、`SCRIPT.md` 和 `PRODUCTION.md`，分别记录需求、视觉、分镜、口播与制作交接。
 

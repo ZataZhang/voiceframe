@@ -18,6 +18,8 @@ skills/voiceframe/
     └── adapters/hyperframes.md
 ```
 
+可选风格放在 `assets/styles/`。用 `--style tech-suspense` 初始化[科技悬疑短片](voiceframe/references/tech-suspense.md)。
+
 安装或分发整个 `voiceframe/` 文件夹，调用 `$voiceframe`。默认初始化不绑定应用；指定 `--adapter hyperframes` 才附带其骨架。其他应用目前通过通用文档、素材和音频索引交接，未内置自动转换器。
 
 用法见 [模板说明](voiceframe/references/templates.md)。

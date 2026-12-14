@@ -5,19 +5,23 @@
 ## 初始化
 
 ```bash
-python3 /path/to/voiceframe/scripts/init_project.py /path/to/new-video
+python3 /path/to/voiceframe/scripts/init_project.py new-video
 ```
 
-目标目录必须不存在，工具不会覆盖已有项目。默认输出需求简报、设计系统、分镜、口播与 `PRODUCTION.md`，不预选制作应用。填写 Markdown 后审阅，保留确认记录。
+只传项目名时，macOS 使用 `~/Movies/voiceframe/projects/`，[Windows](windows.md) 使用 `%USERPROFILE%\Videos\voiceframe\projects`。也可以传入 `./my-video`、`../my-video` 或绝对路径。已有目录不会被覆盖。项目 README 记录创建日期。默认输出需求简报、设计系统、分镜、口播与 `PRODUCTION.md`，不预选制作应用。填写 Markdown 后审阅，保留确认记录。
+
+## 风格选择
+
+使用 `--style tech-suspense` 加载[科技悬疑短片](tech-suspense.md)。可与 `--adapter hyperframes` 组合。默认不选风格。新项目内运行 `python3 preview.py` 即可离线生成节奏预览和音效轨。
 
 ## 配音与准确时长
 
 ```bash
-python3 /path/to/voiceframe/scripts/gen_voice.py --project /path/to/new-video --dry-run
+python3 /path/to/voiceframe/scripts/gen_voice.py --project ~/Movies/voiceframe/projects/new-video --dry-run
 # 剧本确认后执行：会调用 bl 生成配音
-python3 /path/to/voiceframe/scripts/gen_voice.py --project /path/to/new-video
+python3 /path/to/voiceframe/scripts/gen_voice.py --project ~/Movies/voiceframe/projects/new-video
 # 自录音频按 Line 编号提供 assets/voice/01.wav 等文件：不调用 bl
-python3 /path/to/voiceframe/scripts/gen_voice.py --project /path/to/new-video --existing-audio
+python3 /path/to/voiceframe/scripts/gen_voice.py --project ~/Movies/voiceframe/projects/new-video --existing-audio
 ```
 
 可用参数：`--script SCRIPT.md`、`--model`、`--voice`、`--tail 0.7`、`--attempts 4`。口播仅取 `## Line N` 下四空格缩进文字；Line 编号必须唯一，每段非空。`(Frame N)` 可将多段口播映射到同一帧，未填写则以 Line 编号作为 Frame 编号。
@@ -28,18 +32,19 @@ AI 配音缓存用文本、模型、音色及采样率的指纹判定，改稿�
 
 ## 共享素材库
 
-多个视频项目共用一份素材库，模板在 `assets/library/ASSETS.md`。仓库内初始化一次：
+下方示例使用 macOS，Windows 的操作见 [PowerShell 示例](windows.md)。默认素材库位于 `~/Movies/voiceframe/shared/video-assets/`。在 Skill 根目录运行以下命令可初始化素材库，已有台账会保留。
 
 ```bash
-mkdir -p shared/video-assets
-cp /path/to/voiceframe/assets/library/ASSETS.md shared/video-assets/ASSETS.md
-mkdir -p shared/video-assets/broll shared/video-assets/fonts
+library="$HOME/Movies/voiceframe/shared/video-assets"
+mkdir -p "$library/broll" "$library/fonts" "$library/sfx"
+test -e "$library/ASSETS.md" || cp assets/library/ASSETS.md "$library/ASSETS.md"
 ```
 
-下载的素材存进库里并当场登记（来源、许可、原始链接、日期、画面内容）。项目不复制，用软链接指过去：
+下载时登记来源、许可、原始链接、日期和画面内容。从默认项目的根目录按需链接素材。
 
 ```bash
-ln -s ../../../shared/video-assets/broll <项目>/assets/broll
+mkdir -p assets
+ln -s ../../../shared/video-assets/broll assets/broll
 ```
 
 软链接后 `frames.config.json` 的 pools 仍是相对项目根的路径，建帧脚本无需改动。交付单个项目前要把链接展开成实体文件。
@@ -51,7 +56,7 @@ ln -s ../../../shared/video-assets/broll <项目>/assets/broll
 仅在选择 HyperFrames 时附加专属骨架：
 
 ```bash
-python3 /path/to/voiceframe/scripts/init_project.py /path/to/new-video --adapter hyperframes
+python3 /path/to/voiceframe/scripts/init_project.py new-video --adapter hyperframes
 ```
 
 详见 [HyperFrames 适配指南](adapters/hyperframes.md)。将 `.template` 复制为 `.html` 后替换变量，准备本地 GSAP 和字体并通过该应用的检查。模板没有可直接交付的成片。
@@ -66,24 +71,24 @@ python3 /path/to/voiceframe/scripts/init_project.py /path/to/new-video --adapter
 
 `build_frames.py` 读取时间轴（`audio_meta.json`，缺失时回退 `timeline.json`）、字幕和标题映射，输出子帧 HTML 与 `frames.json`。整段母带的 Line 边界来自比例估算，需先听音校对；ASR 只校准字幕句边界，不会自动校准 Line 边界。`--cues` 默认 `cues-asr.json`。
 
-以下命令在本仓库根目录运行；将 `../my-video` 替换为项目路径：
+以下命令在本仓库根目录运行；将 `~/Movies/voiceframe/projects/my-video` 替换为项目路径：
 
 ```bash
 # 1. 音频：先预览，确认脚本及百炼调用授权后去掉 --dry-run 执行
-python3 skills/voiceframe/scripts/gen_voice.py --project ../my-video --mode oneshot --dry-run
+python3 skills/voiceframe/scripts/gen_voice.py --project ~/Movies/voiceframe/projects/my-video --mode oneshot --dry-run
 
 # 2. 可选：SVG 图表转换。保留原图，彩色数据标记保持原色
-python3 skills/voiceframe/scripts/darken_figures.py --input ../my-video/assets/figures --output ../my-video/assets/dark
+python3 skills/voiceframe/scripts/darken_figures.py --input ~/Movies/voiceframe/projects/my-video/assets/figures --output ~/Movies/voiceframe/projects/my-video/assets/dark
 
 # 3. 字幕：ASR 对齐句边界。经授权后调用百炼，母带默认 assets/voice/master-oneshot.wav
-python3 skills/voiceframe/scripts/gen_cues.py --project ../my-video
+python3 skills/voiceframe/scripts/gen_cues.py --project ~/Movies/voiceframe/projects/my-video
 # 调字幕块时复用已有 ASR 结果，不重跑、不重复付费
-python3 skills/voiceframe/scripts/gen_cues.py --project ../my-video --reuse
+python3 skills/voiceframe/scripts/gen_cues.py --project ~/Movies/voiceframe/projects/my-video --reuse
 # segment 模式无整段母带，需先拼出整段音频再用 --audio 指定
 
 # 4. 配置实际素材池和 titles.json 后建帧
-python3 skills/voiceframe/scripts/build_frames.py --project ../my-video --cues cues-asr.json --dry-run
-python3 skills/voiceframe/scripts/build_frames.py --project ../my-video --cues cues-asr.json
+python3 skills/voiceframe/scripts/build_frames.py --project ~/Movies/voiceframe/projects/my-video --cues cues-asr.json --dry-run
+python3 skills/voiceframe/scripts/build_frames.py --project ~/Movies/voiceframe/projects/my-video --cues cues-asr.json
 
 # 5. 按 frames.json 填写入口模板，再在项目目录运行 lint / check
 ```

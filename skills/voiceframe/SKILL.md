@@ -7,11 +7,21 @@ description: 把文案或自录口播制作成有旁白的视频，组织剧本�
 
 围绕成片组织工作：文案 → 剧本与画面草稿 → 音轨 → 时间轴 → 素材与画面制作 → 剪辑合成 → 检查与交付。用户只要求某个阶段时，完成该阶段即可。
 
+## 项目位置
+
+新项目默认使用个人创作空间。Windows 根目录为 `%USERPROFILE%\Videos\voiceframe`，在 PowerShell 使用 `py -3 -X utf8 scripts/init_project.py my-video`。macOS 根目录为 `~/Movies/voiceframe`，使用 `python3 scripts/init_project.py my-video`。详见 [Windows 说明](references/windows.md)。
+
+项目放在根目录的 `projects/<项目名>`，共享素材放在 `shared/video-assets`，常用交付物放在 `exports`。用户指定路径时按指定路径创建。继续已有项目时先查原工程，避免重复初始化。私人项目和媒体留在公开仓库外。Windows 或跨设备交付使用实际文件，避免依赖软链接。
+
 ## 选择应用与工具
 
 先读取项目简报、现有工程和用户指定的应用。保留已有工具选择，不自动迁移工程或指定某个框架为默认。一个项目可用多个应用：配音、生成素材、动画制作、剪辑和导出分别选择。
 
 用户未指定时，根据素材类型、编辑需求、可用工具与交付格式选合适路径，并在 `PRODUCTION.md` 记录理由、输入输出与阶段交接。仅在工具选择会实质改变结果且无法推断时澄清。阅读 [制作与交付](references/production.md)。
+
+## 可选风格
+
+用户提到「科技悬疑」「重试之前」「EP02 试片」或指定 `tech-suspense` 时，读取[科技悬疑风格指南](references/tech-suspense.md)。新项目用 `scripts/init_project.py 目标目录 --style tech-suspense`，按新题材重写选择、后果和证据，再运行项目内的 `python3 preview.py`。已有项目保留原稿和成片，按需参考指南。风格与制作应用可独立选择。
 
 ## 工作流程
 
@@ -34,6 +44,6 @@ description: 把文案或自录口播制作成有旁白的视频，组织剧本�
 
 ## 内置模板与工具
 
-[init_project.py](scripts/init_project.py) 默认复制 [通用项目模板](assets/project/BRIEF.md)，包含简报、设计、分镜、口播与制作交接记录；只有显式 `--adapter hyperframes` 才附带该应用的 HTML 骨架。项目 `PRODUCTION.md` 内含素材来源与授权表，填写规则见 [模板使用](references/templates.md)。仓库内多个项目共用一份素材库，台账模板见 `assets/library/ASSETS.md`。
+[init_project.py](scripts/init_project.py) 默认复制 [通用项目模板](assets/project/BRIEF.md)，包含简报、设计、分镜、口播与制作交接记录；只有显式 `--adapter hyperframes` 才附带该应用的 HTML 骨架。项目 `PRODUCTION.md` 内含素材来源与授权表，填写规则见 [模板使用](references/templates.md)。创作空间内多个项目共用一份素材库，台账模板见 `assets/library/ASSETS.md`。
 
 音频索引使用相对媒体路径与秒数，可供不同应用读取或人工对齐，不代表任何应用已具备自动导入。保留原始媒体、事实来源、授权和必要的导出记录。当前用户要求优先于既有项目约定。

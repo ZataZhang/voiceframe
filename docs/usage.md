@@ -34,10 +34,12 @@ $voiceframe 根据现有 SCRIPT.md 生成配音，并整理音频时间轴。
 以下命令均从本仓库根目录执行。初始化目标目录必须不存在。
 
 ```bash
-python3 skills/voiceframe/scripts/init_project.py ../my-video
+python3 skills/voiceframe/scripts/init_project.py my-video
 ```
 
-生成五份项目文档：
+只传项目名时，macOS 使用 `~/Movies/voiceframe/projects/`，[Windows](../skills/voiceframe/references/windows.md) 使用 `%USERPROFILE%\Videos\voiceframe\projects`。也可以传入 `./my-video`、`../my-video` 或绝对路径。已有目录不会被覆盖。
+
+新项目的 README 记录创建日期，另有下列五份制作文档。
 
 | 文件 | 用途 |
 | :--- | :--- |
@@ -63,7 +65,7 @@ python3 skills/voiceframe/scripts/init_project.py ../my-video
 
 ```bash
 python3 skills/voiceframe/scripts/gen_voice.py \
-  --project ../my-video --dry-run
+  --project ~/Movies/voiceframe/projects/my-video --dry-run
 ```
 
 `--dry-run` 用于检查剧本解析与调用配置，不会调用配音服务。审阅剧本后，选择下面适合的音轨模式。
@@ -78,7 +80,7 @@ python3 skills/voiceframe/scripts/gen_voice.py \
 
 ```bash
 python3 skills/voiceframe/scripts/gen_voice.py \
-  --project ../my-video --mode segment
+  --project ~/Movies/voiceframe/projects/my-video --mode segment
 ```
 
 默认使用 `qwen-audio-3.1-tts-flash` / `xunanchuan_v3.1`，可通过 `--model` 和 `--voice` 更改。每段默认预留 `0.7` 秒，可用 `--tail` 调整；指定瞬态错误最多尝试四次。
@@ -89,10 +91,10 @@ python3 skills/voiceframe/scripts/gen_voice.py \
 
 ```bash
 python3 skills/voiceframe/scripts/gen_voice.py \
-  --project ../my-video --mode oneshot --dry-run
+  --project ~/Movies/voiceframe/projects/my-video --mode oneshot --dry-run
 
 python3 skills/voiceframe/scripts/gen_voice.py \
-  --project ../my-video --mode oneshot
+  --project ~/Movies/voiceframe/projects/my-video --mode oneshot
 ```
 
 该模式生成 `assets/voice/master-oneshot.wav`，并额外生成辅助分段音频，按净语音时长比例估算母带中的句子边界，因此会产生额外配音调用。母带总时长为实测值，句子边界仍需试听校对。
@@ -103,7 +105,7 @@ python3 skills/voiceframe/scripts/gen_voice.py \
 
 ```bash
 python3 skills/voiceframe/scripts/gen_voice.py \
-  --project ../my-video --existing-audio
+  --project ~/Movies/voiceframe/projects/my-video --existing-audio
 ```
 
 已有整段录音可使用 `--mode oneshot --existing-audio`，默认读取 `assets/voice/master-oneshot.wav`。此时句子边界按文本字数比例估算。自录音频的降噪与后期方案见[音频后期](../skills/voiceframe/references/audio-post.md)，目前尚未实测。
@@ -111,7 +113,7 @@ python3 skills/voiceframe/scripts/gen_voice.py \
 ### 字幕：用ASR 对齐时间块
 
 ```bash
-python3 skills/voiceframe/scripts/gen_cues.py --project ../my-video
+python3 skills/voiceframe/scripts/gen_cues.py --project ~/Movies/voiceframe/projects/my-video
 ```
 
 输出 `cues-asr.json`，每块包含文本、开始时间与时长。**ASR 直接给出毫秒级句边界**，是唯一可靠的时间基准；不再按字数估算，因为估算的时间轴随语速漂移，长片累积到几秒就明显不同步。
@@ -132,7 +134,7 @@ python3 skills/voiceframe/scripts/gen_cues.py --project ../my-video
 
 ```bash
 python3 skills/voiceframe/scripts/init_project.py \
-  ../my-hyperframes-video --adapter hyperframes
+  my-hyperframes-video --adapter hyperframes
 ```
 
 HTML 骨架仍需替换模板变量、准备本地资源并完成制作。具体检查与渲染方式见 [HyperFrames 适配指南](../skills/voiceframe/references/adapters/hyperframes.md)。

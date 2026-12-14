@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voiceframe · 科技悬疑节奏预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131417;color:#f4f1e6;font:16px system-ui,sans-serif}
+main{width:min(96vw,145vh,1300px);margin:4vh auto}section{background:#0b0c0d;aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size}
+header{position:absolute;left:5%;right:5%;top:7%;display:flex;justify-content:space-between;font:1.55cqw monospace;color:#aaa;letter-spacing:.1em}
+article{position:absolute;inset:20% 5% 18%;display:grid;align-content:center;text-align:center}
+small{font:bold 3cqw system-ui;color:#92e8dc}strong{font:950 11cqw/1.3 system-ui;letter-spacing:-.045em;text-wrap:balance}
+aside{position:absolute;bottom:6%;width:92%;left:4%;text-align:center;font-size:2.6cqw;text-wrap:balance}
+[data-fx=impact] strong,[data-fx=break] strong,[data-fx=tension] small{color:#ff4829}
+[data-fx=click]{background:#ff4829;color:#0b0c0d}[data-fx=click] header,[data-fx=click] small{color:#0b0c0d}
+audio{width:100%;margin-top:14px}footer{display:flex;gap:5px;margin:10px 0}
+button{flex:1;border:0;background:#343538;color:#eee;cursor:pointer;padding:10px 0;border-radius:4px}
+button[aria-current=true]{background:#ff4829;color:#111}p{color:#aaa;font-size:.9rem}
+</style>
+<main>
+<section><header><span>VOICEFRAME / 节奏预览</span><span id="counter"></span></header>
+<article><small></small><strong></strong></article><aside></aside></section>
+<audio controls preload="auto" src="suspense.wav"></audio>
+<footer></footer><p>播放试听心跳与停顿，点击编号跳到对应镜头。字幕模拟口播，音轨只含音效。</p>
+</main>
+<script>
+const beats=__BEATS__;
+const find=s=>document.querySelector(s),audio=find('audio'),stage=find('section');
+let last=-1;
+const buttons=beats.map((beat,i)=>{
+ const b=document.createElement('button');
+ b.textContent=String(i+1).padStart(2,'0');
+ b.setAttribute('aria-label','跳到镜头 '+(i+1));
+ b.onclick=()=>{audio.currentTime=i?beats[i-1].end:0;draw()};
+ find('footer').append(b);return b;
+});
+function draw(){
+ let i=beats.findIndex(b=>b.end>audio.currentTime);
+ if(i<0)i=beats.length-1;
+ if(i===last)return;
+ const b=beats[i];stage.dataset.fx=b.sound;
+ find('#counter').textContent=buttons[i].textContent+' / '+beats.length;
+ find('small').textContent=b.label;
+ const title=find('strong');title.textContent=b.title;
+ title.style.fontSize=Math.min(14,84/Array.from(b.title).length)+'cqw';
+ find('aside').textContent=b.caption;
+ if(last>=0)buttons[last].removeAttribute('aria-current');
+ buttons[i].setAttribute('aria-current','true');last=i;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   title.animate([{transform:b.sound==='impact'?'scale(1.45)':'translateY(6%)'},{transform:'none'}],{duration:185,easing:'ease-out'});
+}
+function play(){draw();if(!audio.paused)requestAnimationFrame(play)}
+audio.addEventListener('play',play);audio.addEventListener('seeked',draw);draw();
+</script></html>
